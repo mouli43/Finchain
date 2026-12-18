@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+contracts/cache/
+contracts/artifacts/
+frontend/dist/
+backend/finchain.db
+backend/storage_cas/
+backend/keys/
+*.log
+.DS_Store
