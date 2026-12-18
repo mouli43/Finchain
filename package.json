@@ -1,0 +1,12 @@
+{
+  "name": "finchain-forge-2k26",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Blockchain-Based Smart Lending and Financial Trust Platform",
+  "scripts": {
+    "dev:all": "bash run_all.sh",
+    "seed": ".venv/bin/python scripts/seed_demo.py",
+    "demo": ".venv/bin/python scripts/demo_flow.py",
+    "test:contracts": "cd contracts && CI=true HARDHAT_TELEMETRY_DISABLED=1 npx hardhat test"
+  }
+}
