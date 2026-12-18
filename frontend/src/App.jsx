@@ -27,14 +27,14 @@ function MainShell() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-slate-400">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600">
         Loading FinChain Forge...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <SystemStatusBar />
       {!user ? (
         <AuthPage notify={notify} />

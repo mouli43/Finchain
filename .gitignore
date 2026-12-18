@@ -10,3 +10,6 @@ backend/storage_cas/
 backend/keys/
 *.log
 .DS_Store
+backend/firebase-service-account.json
+backend/firebase-service-account.json
+backend/firebase-service-account.json

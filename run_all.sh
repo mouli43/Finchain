@@ -30,7 +30,7 @@ echo "2/5 Deploying LoanManager.sol to localhost..."
 (cd "$ROOT_DIR/contracts" && npx hardhat run scripts/deploy.js --network localhost)
 
 echo "3/5 Starting FastAPI backend on 127.0.0.1:8000..."
-"$ROOT_DIR/.venv/bin/uvicorn" app.main:app --app-dir "$ROOT_DIR/backend" --host 127.0.0.1 --port 8000 > "$ROOT_DIR/backend.log" 2>&1 &
+"$ROOT_DIR/.venv/bin/python" -m uvicorn app.main:app --app-dir "$ROOT_DIR/backend" --host 127.0.0.1 --port 8000 > "$ROOT_DIR/backend.log" 2>&1 &
 PIDS+=($!)
 
 echo "4/5 Seeding demo users, products, and sample loans..."

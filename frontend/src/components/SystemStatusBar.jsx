@@ -26,12 +26,12 @@ export default function SystemStatusBar({ refreshTrigger }) {
   const mlOk = status.ml_model_loaded;
 
   return (
-    <div className="bg-slate-900 border-b border-slate-800 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-slate-100 border-b border-slate-200 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-4">
-        <span className="font-semibold text-slate-400 uppercase tracking-wider">System Status:</span>
+        <span className="font-semibold text-slate-500 uppercase tracking-wider">System Status:</span>
         <span className="flex items-center gap-1.5">
-          <span className={`w-2 h-2 rounded-full ${chainOk ? "bg-emerald-400" : "bg-amber-400"}`} />
-          <span className="text-slate-300">
+          <span className={`w-2 h-2 rounded-full ${chainOk ? "bg-emerald-500" : "bg-amber-500"}`} />
+          <span className="text-slate-700">
             Chain:{" "}
             {chainOk
               ? `Hardhat Connected (Block #${status.blockchain.block_number ?? 0})`
@@ -39,14 +39,14 @@ export default function SystemStatusBar({ refreshTrigger }) {
           </span>
         </span>
         <span className="flex items-center gap-1.5">
-          <span className={`w-2 h-2 rounded-full ${ipfsMode === "IPFS" ? "bg-emerald-400" : "bg-sky-400"}`} />
-          <span className="text-slate-300">
+          <span className={`w-2 h-2 rounded-full ${ipfsMode === "IPFS" ? "bg-emerald-500" : "bg-sky-500"}`} />
+          <span className="text-slate-700">
             Storage: {ipfsMode === "IPFS" ? "IPFS Kubo Node" : "Local SHA-256 CAS Fallback"}
           </span>
         </span>
         <span className="flex items-center gap-1.5">
-          <span className={`w-2 h-2 rounded-full ${mlOk ? "bg-emerald-400" : "bg-red-400"}`} />
-          <span className="text-slate-300">ML Engine: {mlOk ? "Loaded" : "Unavailable"}</span>
+          <span className={`w-2 h-2 rounded-full ${mlOk ? "bg-emerald-500" : "bg-red-500"}`} />
+          <span className="text-slate-700">ML Engine: {mlOk ? "Loaded" : "Unavailable"}</span>
         </span>
       </div>
       <span className="text-slate-500">Simulated Test Tokens (FCT) • Demo Prototype Only</span>

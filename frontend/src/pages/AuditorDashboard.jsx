@@ -64,17 +64,17 @@ export default function AuditorDashboard({ notify }) {
   return (
     <div className="space-y-6">
       {/* Global Ledger Integrity Banner */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-white">Read-Only Audit & Tamper Verification</h2>
-            <p className="text-xs text-slate-400">
+            <h2 className="text-lg font-bold text-slate-900">Read-Only Audit & Tamper Verification</h2>
+            <p className="text-xs text-slate-500">
               Recomputes every block&apos;s SHA-256 data_hash, prev_hash chain link, and compares DB records against anchored snapshots.
             </p>
           </div>
           <button
             onClick={runVerify}
-            className="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold"
+            className="px-4 py-2.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold shadow-sm"
           >
             Verify Integrity Now
           </button>
@@ -84,8 +84,8 @@ export default function AuditorDashboard({ notify }) {
           <div
             className={`p-4 rounded-xl border ${
               integrity.status === "VERIFIED"
-                ? "bg-emerald-950/60 border-emerald-600 text-emerald-100"
-                : "bg-red-950/70 border-red-600 text-red-100"
+                ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+                : "bg-red-50 border-red-300 text-red-900"
             }`}
           >
             <div className="flex items-center justify-between">
@@ -99,7 +99,7 @@ export default function AuditorDashboard({ notify }) {
             {integrity.issues?.length > 0 && (
               <ul className="mt-2 space-y-1 text-xs font-mono">
                 {integrity.issues.map((issue, idx) => (
-                  <li key={idx} className="bg-red-900/50 p-2 rounded">
+                  <li key={idx} className="bg-red-100/80 border border-red-200 p-2 rounded text-red-900">
                     [{issue.type}] {issue.message}
                   </li>
                 ))}
@@ -111,29 +111,29 @@ export default function AuditorDashboard({ notify }) {
 
       {/* Loan Search + Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+        <div className="lg:col-span-4 bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-3">
           <input
             placeholder="Search by loan ID, borrower, status..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"
+            className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
           />
           <div className="space-y-2 max-h-[450px] overflow-y-auto">
             {filtered.map((l) => (
               <button
                 key={l.id}
                 onClick={() => selectLoan(l)}
-                className={`w-full text-left p-3 rounded-lg border text-xs flex items-center justify-between ${
+                className={`w-full text-left p-3 rounded-lg border text-xs flex items-center justify-between transition-colors ${
                   selectedLoan?.id === l.id
-                    ? "bg-indigo-950/60 border-indigo-600"
-                    : "bg-slate-950 border-slate-800"
+                    ? "bg-blue-50 border-blue-600"
+                    : "bg-slate-50 border-slate-200 hover:border-slate-300"
                 }`}
               >
                 <div>
-                  <div className="font-bold text-white">Loan #{l.id} • {l.borrower_name}</div>
-                  <div className="text-slate-400">{Number(l.requested_amount).toLocaleString()} FCT</div>
+                  <div className="font-bold text-slate-900">Loan #{l.id} • {l.borrower_name}</div>
+                  <div className="text-slate-600">{Number(l.requested_amount).toLocaleString()} FCT</div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-200">{l.status}</span>
+                <span className="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-semibold">{l.status}</span>
               </button>
             ))}
           </div>
@@ -141,11 +141,11 @@ export default function AuditorDashboard({ notify }) {
 
         <div className="lg:col-span-8 space-y-4">
           {selectedLoan && (
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap justify-between gap-2">
                 <div>
-                  <h3 className="text-lg font-bold text-white">Audit Trail — Loan #{selectedLoan.id}</h3>
-                  <p className="text-xs text-slate-400 font-mono">
+                  <h3 className="text-lg font-bold text-slate-900">Audit Trail — Loan #{selectedLoan.id}</h3>
+                  <p className="text-xs text-slate-500 font-mono">
                     On-Chain ID: #{selectedLoan.chain_loan_id ?? "N/A"} • Agreement CID: {selectedLoan.agreement_cid || "None"}
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export default function AuditorDashboard({ notify }) {
                         .then((r) => notify(`Verified & downloaded (${r.mode})`, "success"))
                         .catch((e) => notify(e.message, "error"))
                     }
-                    className="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
+                    className="px-3 py-1.5 rounded bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold shadow-sm"
                   >
                     Verify & Download PDF
                   </button>

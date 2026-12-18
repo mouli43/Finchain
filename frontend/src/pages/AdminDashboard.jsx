@@ -105,28 +105,28 @@ export default function AdminDashboard({ notify }) {
   return (
     <div className="space-y-6">
       {/* Tamper Simulation Demo */}
-      <div className="bg-slate-900 border border-rose-900/60 rounded-xl p-5 space-y-3">
-        <h2 className="text-lg font-bold text-rose-300">Tamper Simulation Console (Demo Only)</h2>
-        <p className="text-xs text-slate-400">
+      <div className="bg-white border border-rose-300 shadow-sm rounded-xl p-5 space-y-3">
+        <h2 className="text-lg font-bold text-rose-800">Tamper Simulation Console (Demo Only)</h2>
+        <p className="text-xs text-slate-600">
           Mutates a loan row directly in SQLite without writing a ledger block, then lets you restore from backup.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {loans.map((l) => (
-            <div key={l.id} className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs flex items-center justify-between gap-2">
+            <div key={l.id} className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs flex items-center justify-between gap-2">
               <div>
-                <div className="font-bold text-white">Loan #{l.id} • {Number(l.requested_amount).toLocaleString()} FCT</div>
-                <div className="text-slate-400">Status: {l.status} • Risk Score: {l.risk_score}</div>
+                <div className="font-bold text-slate-900">Loan #{l.id} • {Number(l.requested_amount).toLocaleString()} FCT</div>
+                <div className="text-slate-600">Status: {l.status} • Risk Score: {l.risk_score}</div>
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={() => handleTamper(l.id)}
-                  className="px-2.5 py-1.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold"
+                  className="px-2.5 py-1.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-sm"
                 >
                   Simulate Tampering
                 </button>
                 <button
                   onClick={() => handleRestore(l.id)}
-                  className="px-2.5 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold"
+                  className="px-2.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-sm"
                 >
                   Restore
                 </button>
@@ -138,29 +138,29 @@ export default function AdminDashboard({ notify }) {
 
       {/* Loan Products CRUD */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form onSubmit={handleCreateProduct} className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-          <h3 className="font-bold text-white">Create Loan Product</h3>
+        <form onSubmit={handleCreateProduct} className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
+          <h3 className="font-bold text-slate-900">Create Loan Product</h3>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <input
               required
               placeholder="Product Name"
               value={newProd.name}
               onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-              className="col-span-2 bg-slate-950 border border-slate-800 rounded px-3 py-2 text-white"
+              className="col-span-2 bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
             <input
               type="number"
               placeholder="Min Amount"
               value={newProd.min_amount}
               onChange={(e) => setNewProd({ ...newProd, min_amount: e.target.value })}
-              className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-white"
+              className="bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
             <input
               type="number"
               placeholder="Max Amount"
               value={newProd.max_amount}
               onChange={(e) => setNewProd({ ...newProd, max_amount: e.target.value })}
-              className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-white"
+              className="bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
             <input
               type="number"
@@ -168,34 +168,34 @@ export default function AdminDashboard({ notify }) {
               placeholder="APR %"
               value={newProd.interest_rate_annual}
               onChange={(e) => setNewProd({ ...newProd, interest_rate_annual: e.target.value })}
-              className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-white"
+              className="bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
             <input
               placeholder="Description"
               value={newProd.description}
               onChange={(e) => setNewProd({ ...newProd, description: e.target.value })}
-              className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-white"
+              className="bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
           </div>
-          <button className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">
+          <button className="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold shadow-sm">
             Add Product
           </button>
         </form>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
-          <h3 className="font-bold text-white">Active Loan Products</h3>
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-2">
+          <h3 className="font-bold text-slate-900">Active Loan Products</h3>
           <div className="space-y-2 max-h-56 overflow-y-auto">
             {products.map((p) => (
-              <div key={p.id} className="bg-slate-950 border border-slate-800 rounded p-3 text-xs flex items-center justify-between">
+              <div key={p.id} className="bg-slate-50 border border-slate-200 rounded p-3 text-xs flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-slate-100">{p.name} ({p.interest_rate_annual}% APR)</div>
-                  <div className="text-slate-400">
+                  <div className="font-bold text-slate-900">{p.name} ({p.interest_rate_annual}% APR)</div>
+                  <div className="text-slate-600">
                     {Number(p.min_amount).toLocaleString()} – {Number(p.max_amount).toLocaleString()} FCT
                   </div>
                 </div>
                 <button
                   onClick={() => handleDeleteProduct(p.id)}
-                  className="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-800 text-slate-200"
+                  className="px-2.5 py-1 rounded bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-slate-700 hover:text-rose-700 font-medium transition-colors"
                 >
                   Deactivate
                 </button>
@@ -207,19 +207,19 @@ export default function AdminDashboard({ notify }) {
 
       {/* Users & Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-          <h3 className="font-bold text-white">Registered Users ({users.length})</h3>
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
+          <h3 className="font-bold text-slate-900">Registered Users ({users.length})</h3>
           <div className="space-y-2 max-h-64 overflow-y-auto text-xs">
             {users.map((u) => (
-              <div key={u.id} className="bg-slate-950 border border-slate-800 rounded p-2.5 flex items-center justify-between gap-2">
+              <div key={u.id} className="bg-slate-50 border border-slate-200 rounded p-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <div className="font-semibold text-white">{u.full_name} ({u.email})</div>
+                  <div className="font-semibold text-slate-900">{u.full_name} ({u.email})</div>
                   <div className="font-mono text-slate-500">{u.did}</div>
                 </div>
                 <select
                   value={u.role}
                   onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                  className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
+                  className="bg-white border border-slate-300 rounded px-2 py-1 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
                 >
                   <option value="BORROWER">BORROWER</option>
                   <option value="LENDER">LENDER</option>
@@ -231,13 +231,13 @@ export default function AdminDashboard({ notify }) {
           </div>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-          <h3 className="font-bold text-white">System Activity Log</h3>
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
+          <h3 className="font-bold text-slate-900">System Activity Log</h3>
           <div className="space-y-1.5 max-h-64 overflow-y-auto text-xs">
             {activity.map((a) => (
-              <div key={a.id} className="bg-slate-950 border border-slate-800 rounded p-2">
-                <span className="font-bold text-indigo-400">{a.action}</span> • {a.actor_email} ({a.actor_role})
-                <div className="text-slate-400">{a.details}</div>
+              <div key={a.id} className="bg-slate-50 border border-slate-200 rounded p-2 text-slate-700">
+                <span className="font-bold text-blue-700">{a.action}</span> • {a.actor_email} ({a.actor_role})
+                <div className="text-slate-600">{a.details}</div>
               </div>
             ))}
           </div>

@@ -7,10 +7,10 @@ export default function Toast({ toasts, onDismiss }) {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`px-4 py-3 rounded-lg shadow-xl border text-sm flex items-start justify-between gap-3 ${
+          className={`px-4 py-3 rounded-lg shadow-lg border text-sm flex items-start justify-between gap-3 ${
             t.type === "error"
-              ? "bg-red-950/95 border-red-700 text-red-100"
-              : "bg-emerald-950/95 border-emerald-700 text-emerald-100"
+              ? "bg-red-50 border-red-300 text-red-900"
+              : "bg-emerald-50 border-emerald-300 text-emerald-900"
           }`}
         >
           <span>{t.message}</span>

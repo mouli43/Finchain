@@ -79,6 +79,8 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
 
+    _sync_firebase_user(user.email, payload.password, user.role)
+
     token = create_access_token(user)
     return {"access_token": token, "token_type": "bearer", "user": _serialize_user(user)}
 
@@ -98,3 +100,80 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
 @router.get("/me")
 def me(current_user: User = Depends(get_current_user)):
     return _serialize_user(current_user)
+
+
+# ---------------- Firebase integration ----------------
+import os
+import sys
+from pydantic import BaseModel
+
+# make backend/firebase_auth.py importable
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+
+class FirebaseLoginRequest(BaseModel):
+    id_token: str
+
+
+def _sync_firebase_user(email: str, password: str, role: str):
+    """Mirror a locally registered user into Firebase (skipped if Firebase is unreachable)."""
+    try:
+        import firebase_auth  # noqa: F401  (initialises the Firebase app)
+        from firebase_admin import auth as fb
+
+        try:
+            u = fb.get_user_by_email(email)
+        except fb.UserNotFoundError:
+            u = fb.create_user(email=email, password=password)
+        fb.set_custom_user_claims(u.uid, {"role": role})
+    except Exception as e:
+        print("Firebase sync skipped:", e)
+
+
+@router.post("/firebase-login")
+def firebase_login(payload: FirebaseLoginRequest, db: Session = Depends(get_db)):
+    try:
+        from firebase_auth import verify_firebase_token
+
+        info = verify_firebase_token(payload.id_token)
+    except Exception:
+        raise HTTPException(status_code=401, detail="Invalid Firebase token")
+
+    email = (info.get("email") or "").lower()
+    if not email:
+        raise HTTPException(status_code=401, detail="Firebase token has no email")
+    role = info.get("role") if info.get("role") in VALID_ROLES else "BORROWER"
+
+    user = db.query(User).filter(User.email == email).first()
+    if not user:
+        # first time this Firebase user reaches the platform: create local profile + DID credential
+        did = f"did:demo:{uuid.uuid4().hex[:12]}"
+        wallet = _pick_wallet_for_role(role, db.query(User).count())
+        full_name = info.get("name") or email.split("@")[0].title()
+        vc, sig = issue_verifiable_credential(
+            did=did, email=email, full_name=full_name, role=role, wallet_address=wallet
+        )
+        user = User(
+            email=email,
+            full_name=full_name,
+            password_hash=hash_password(uuid.uuid4().hex),  # unused, Firebase owns the password
+            role=role,
+            did=did,
+            wallet_address=wallet,
+            credential_json=json.dumps(vc),
+            credential_signature=sig,
+        )
+        db.add(user)
+        db.add(ActivityLog(actor_email=email, actor_role=role, action="USER_REGISTERED",
+                           details=f"Firebase user, issued DID {did}"))
+        db.commit()
+        db.refresh(user)
+
+    if not user.is_active:
+        raise HTTPException(status_code=403, detail="Account is deactivated")
+
+    db.add(ActivityLog(actor_email=user.email, actor_role=user.role,
+                       action="LOGIN_FIREBASE", details="Verified Firebase ID token"))
+    db.commit()
+    token = create_access_token(user)
+    return {"access_token": token, "token_type": "bearer", "user": _serialize_user(user)}
