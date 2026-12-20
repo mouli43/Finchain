@@ -1,4 +1,4 @@
-# FinChain Forge 2K26 — AI-Powered Blockchain Smart Lending & Financial Trust Platform
+# Fintrust — AI-Powered Blockchain Smart Lending & Financial Trust Platform
 
 Working 24-hour hackathon prototype combining **Explainable AI Risk Scoring**, **Solidity Smart Contract Enforcement**, **Ed25519 Verifiable Credentials**, **Decentralized PDF Storage (IPFS / SHA-256 CAS Fallback)**, and a **Tamper-Evident Hash-Linked Audit Ledger**.
 

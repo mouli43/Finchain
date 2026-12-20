@@ -8,11 +8,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
   return (
     <header className="bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm px-6 py-3 flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-blue-900 flex items-center justify-center font-bold text-white shadow-sm">
-          FF
-        </div>
+        <img src="/logo.svg" alt="Fintrust" className="w-9 h-9 inline-block" />
         <div>
-          <h1 className="font-bold text-slate-900 leading-tight">FinChain Forge 2K26</h1>
+          <h1 className="font-bold text-slate-900 leading-tight">Fintrust</h1>
           <p className="text-xs text-slate-500">AI + Blockchain Smart Lending</p>
         </div>
       </div>

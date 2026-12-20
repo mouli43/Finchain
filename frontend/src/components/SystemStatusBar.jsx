@@ -49,7 +49,7 @@ export default function SystemStatusBar({ refreshTrigger }) {
           <span className="text-slate-700">ML Engine: {mlOk ? "Loaded" : "Unavailable"}</span>
         </span>
       </div>
-      <span className="text-slate-500">Simulated Test Tokens (FCT) • Demo Prototype Only</span>
+      <span className="text-slate-500">Test network · Simulated funds (FCT)</span>
     </div>
   );
 }

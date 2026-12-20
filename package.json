@@ -8,5 +8,8 @@
     "seed": ".venv/bin/python scripts/seed_demo.py",
     "demo": ".venv/bin/python scripts/demo_flow.py",
     "test:contracts": "cd contracts && CI=true HARDHAT_TELEMETRY_DISABLED=1 npx hardhat test"
+  },
+  "dependencies": {
+    "tesseract.js": "^7.0.0"
   }
 }

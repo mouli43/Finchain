@@ -139,15 +139,15 @@ export default function BorrowerDashboard({ notify }) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left: Apply Form + My Loans */}
       <div className="lg:col-span-5 space-y-6">
-        <form onSubmit={handleApply} className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">Apply for Smart Loan</h2>
+        <form onSubmit={handleApply} className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h2 className="text-lg font-bold text-white">Apply for Smart Loan</h2>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="col-span-2">
-              <label className="text-slate-600 font-medium">Loan Product</label>
+              <label className="text-slate-400">Loan Product</label>
               <select
                 value={form.product_id}
                 onChange={(e) => setForm({ ...form, product_id: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -157,110 +157,110 @@ export default function BorrowerDashboard({ notify }) {
               </select>
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Amount (FCT)</label>
+              <label className="text-slate-400">Amount (FCT)</label>
               <input
                 type="number"
                 value={form.requested_amount}
                 onChange={(e) => setForm({ ...form, requested_amount: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Tenure (Months)</label>
+              <label className="text-slate-400">Tenure (Months)</label>
               <input
                 type="number"
                 value={form.tenure_months}
                 onChange={(e) => setForm({ ...form, tenure_months: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Monthly Income</label>
+              <label className="text-slate-400">Monthly Income</label>
               <input
                 type="number"
                 value={form.monthly_income}
                 onChange={(e) => setForm({ ...form, monthly_income: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Repayment Score (0-100)</label>
+              <label className="text-slate-400">Repayment Score (0-100)</label>
               <input
                 type="number"
                 value={form.repayment_history_score}
                 onChange={(e) => setForm({ ...form, repayment_history_score: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Debt Ratio (0.0-1.0)</label>
+              <label className="text-slate-400">Debt Ratio (0.0-1.0)</label>
               <input
                 type="number"
                 step="0.01"
                 value={form.existing_debt_ratio}
                 onChange={(e) => setForm({ ...form, existing_debt_ratio: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Employment Years</label>
+              <label className="text-slate-400">Employment Years</label>
               <input
                 type="number"
                 step="0.5"
                 value={form.employment_years}
                 onChange={(e) => setForm({ ...form, employment_years: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Past Loans</label>
+              <label className="text-slate-400">Past Loans</label>
               <input
                 type="number"
                 value={form.num_past_loans}
                 onChange={(e) => setForm({ ...form, num_past_loans: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
             <div>
-              <label className="text-slate-600 font-medium">Past Defaults</label>
+              <label className="text-slate-400">Past Defaults</label>
               <input
                 type="number"
                 value={form.past_defaults}
                 onChange={(e) => setForm({ ...form, past_defaults: e.target.value })}
-                className="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                className="mt-1 w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
               />
             </div>
           </div>
           <button
             disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm shadow-sm transition-colors"
+            className="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm"
           >
             {submitting ? "Scoring & Submitting On-Chain..." : "Submit Loan Application"}
           </button>
         </form>
 
-        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
-          <h3 className="font-bold text-slate-900">My Loan Applications ({loans.length})</h3>
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h3 className="font-bold text-white">My Loan Applications ({loans.length})</h3>
           <div className="space-y-2 max-h-72 overflow-y-auto">
             {loans.map((l) => (
               <button
                 key={l.id}
                 onClick={() => loadData(l.id)}
-                className={`w-full text-left p-3 rounded-lg border text-xs flex items-center justify-between transition-colors ${
+                className={`w-full text-left p-3 rounded-lg border text-xs flex items-center justify-between ${
                   selectedLoan?.id === l.id
-                    ? "bg-blue-50 border-blue-600"
-                    : "bg-slate-50 border-slate-200 hover:border-slate-300"
+                    ? "bg-indigo-950/60 border-indigo-600"
+                    : "bg-slate-950 border-slate-800 hover:border-slate-700"
                 }`}
               >
                 <div>
-                  <div className="font-bold text-slate-900">
+                  <div className="font-bold text-slate-100">
                     Loan #{l.id} • {Number(l.requested_amount).toLocaleString()} FCT
                   </div>
-                  <div className="text-slate-600">
+                  <div className="text-slate-400">
                     AI: {l.risk_category} ({l.risk_score}/100)
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-semibold">{l.status}</span>
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-semibold">{l.status}</span>
               </button>
             ))}
           </div>
@@ -270,45 +270,45 @@ export default function BorrowerDashboard({ notify }) {
       {/* Right: Selected Loan Details */}
       <div className="lg:col-span-7 space-y-6">
         {!selectedLoan ? (
-          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-8 text-center text-slate-500">
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
             Select or submit a loan application to view AI explanation, repayments, documents, and audit timeline.
           </div>
         ) : (
           <>
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-4">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900">
+                  <h2 className="text-xl font-bold text-white">
                     Loan #{selectedLoan.id} — {Number(selectedLoan.requested_amount).toLocaleString()} FCT
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     Chain ID: #{selectedLoan.chain_loan_id ?? "N/A"} • Tenure: {selectedLoan.tenure_months}m • APR: {selectedLoan.interest_rate_annual}%
                   </p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-sm font-bold">
+                <span className="px-3 py-1 rounded-full bg-indigo-950 border border-indigo-600 text-indigo-200 text-sm font-bold">
                   {selectedLoan.status}
                 </span>
               </div>
 
               {selectedLoan.decision_reason && (
-                <div className="text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-700">
-                  <span className="font-semibold text-slate-600">Lender Decision Reason: </span>
+                <div className="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 text-slate-300">
+                  <span className="font-semibold text-slate-400">Lender Decision Reason: </span>
                   {selectedLoan.decision_reason}
                 </div>
               )}
 
               <div className="grid grid-cols-3 gap-3 text-xs">
-                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                  <div className="text-slate-500">Disbursed</div>
-                  <div className="text-base font-bold text-slate-900">{Number(selectedLoan.disbursed_amount).toLocaleString()} FCT</div>
+                <div className="bg-slate-950 border border-slate-800 rounded-lg p-3">
+                  <div className="text-slate-400">Disbursed</div>
+                  <div className="text-base font-bold text-white">{Number(selectedLoan.disbursed_amount).toLocaleString()} FCT</div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                  <div className="text-slate-500">Repaid</div>
-                  <div className="text-base font-bold text-emerald-700">{Number(selectedLoan.repaid_amount).toLocaleString()} FCT</div>
+                <div className="bg-slate-950 border border-slate-800 rounded-lg p-3">
+                  <div className="text-slate-400">Repaid</div>
+                  <div className="text-base font-bold text-emerald-400">{Number(selectedLoan.repaid_amount).toLocaleString()} FCT</div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                  <div className="text-slate-500">Outstanding</div>
-                  <div className="text-base font-bold text-amber-700">{Number(selectedLoan.outstanding_balance).toLocaleString()} FCT</div>
+                <div className="bg-slate-950 border border-slate-800 rounded-lg p-3">
+                  <div className="text-slate-400">Outstanding</div>
+                  <div className="text-base font-bold text-amber-400">{Number(selectedLoan.outstanding_balance).toLocaleString()} FCT</div>
                 </div>
               </div>
 
@@ -319,9 +319,9 @@ export default function BorrowerDashboard({ notify }) {
                     placeholder={`Repay amount (max ${selectedLoan.outstanding_balance})`}
                     value={repayAmount}
                     onChange={(e) => setRepayAmount(e.target.value)}
-                    className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white"
                   />
-                  <button className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">
+                  <button className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">
                     Repay On-Chain
                   </button>
                 </form>
@@ -339,28 +339,28 @@ export default function BorrowerDashboard({ notify }) {
             />
 
             {/* Documents & CIDs */}
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-bold text-slate-900">Decentralized Documents (IPFS / SHA-256 CAS)</h3>
-                <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs text-slate-700 font-semibold">
+                <h3 className="font-bold text-white">Decentralized Documents (IPFS / SHA-256 CAS)</h3>
+                <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-semibold">
                   Upload Supporting Doc
                   <input type="file" className="hidden" onChange={handleUploadDoc} />
                 </label>
               </div>
               {(!selectedLoan.documents || !selectedLoan.documents.length) ? (
-                <p className="text-xs text-slate-500">Agreement PDF is auto-generated and anchored when the lender approves.</p>
+                <p className="text-xs text-slate-400">Agreement PDF is auto-generated and anchored when the lender approves.</p>
               ) : (
                 <div className="space-y-2">
                   {selectedLoan.documents.map((d) => (
-                    <div key={d.id} className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div key={d.id} className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <div className="font-semibold text-slate-900">{d.filename} ({d.doc_type})</div>
-                        <div className="font-mono text-slate-600 break-all">CID: {d.cid}</div>
+                        <div className="font-semibold text-slate-200">{d.filename} ({d.doc_type})</div>
+                        <div className="font-mono text-slate-400 break-all">CID: {d.cid}</div>
                         <div className="text-slate-500">Mode: {d.storage_mode}</div>
                       </div>
                       <button
                         onClick={() => handleDownload(d.cid, d.filename)}
-                        className="px-3 py-1.5 rounded bg-blue-800 hover:bg-blue-900 text-white font-semibold shadow-sm"
+                        className="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-semibold"
                       >
                         Retrieve / Download
                       </button>
@@ -371,24 +371,24 @@ export default function BorrowerDashboard({ notify }) {
             </div>
 
             {/* Try Invalid Action Demo */}
-            <div className="bg-white border border-amber-300 shadow-sm rounded-xl p-4 space-y-3">
-              <h3 className="font-bold text-amber-800 text-sm">Try Invalid Smart Contract Action (Revert Demo)</h3>
+            <div className="bg-slate-900 border border-amber-900/50 rounded-xl p-4 space-y-3">
+              <h3 className="font-bold text-amber-300 text-sm">Try Invalid Smart Contract Action (Revert Demo)</h3>
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => triggerInvalid("borrower_approve")}
-                  className="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded bg-amber-950 hover:bg-amber-900 border border-amber-700 text-amber-200 text-xs font-semibold"
                 >
                   Borrower Self-Approve (Must Revert)
                 </button>
                 <button
                   onClick={() => triggerInvalid("over_repay")}
-                  className="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded bg-amber-950 hover:bg-amber-900 border border-amber-700 text-amber-200 text-xs font-semibold"
                 >
                   Over-Repay Balance (Must Revert)
                 </button>
               </div>
               {invalidResult && (
-                <div className="p-2.5 rounded bg-red-50 border border-red-300 text-xs text-red-900 font-mono">
+                <div className="p-2.5 rounded bg-red-950/70 border border-red-700 text-xs text-red-200 font-mono">
                   Reverted: {invalidResult.revert_reason}
                 </div>
               )}
@@ -396,11 +396,11 @@ export default function BorrowerDashboard({ notify }) {
 
             {/* EMI Schedule */}
             {selectedLoan.emi_schedule && (
-              <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-2">
-                <h3 className="font-bold text-slate-900 text-sm">EMI Schedule (Simulated)</h3>
+              <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
+                <h3 className="font-bold text-white text-sm">EMI Schedule (Simulated)</h3>
                 <div className="max-h-48 overflow-y-auto">
                   <table className="w-full text-xs text-left">
-                    <thead className="text-slate-500 border-b border-slate-200">
+                    <thead className="text-slate-400 border-b border-slate-800">
                       <tr>
                         <th className="py-1.5">#</th>
                         <th>EMI (FCT)</th>
@@ -410,11 +410,11 @@ export default function BorrowerDashboard({ notify }) {
                     </thead>
                     <tbody>
                       {selectedLoan.emi_schedule.map((row) => (
-                        <tr key={row.installment} className="border-b border-slate-100 text-slate-700">
+                        <tr key={row.installment} className="border-b border-slate-800/50 text-slate-300">
                           <td className="py-1.5">{row.installment}</td>
                           <td>{row.emi_amount}</td>
                           <td>{row.principal_component}</td>
-                          <td className={row.status === "Paid" ? "text-emerald-700 font-semibold" : "text-slate-500"}>
+                          <td className={row.status === "Paid" ? "text-emerald-400 font-semibold" : "text-slate-400"}>
                             {row.status}
                           </td>
                         </tr>
@@ -425,8 +425,8 @@ export default function BorrowerDashboard({ notify }) {
               </div>
             )}
 
-            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-slate-900">Event Timeline</h3>
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+              <h3 className="font-bold text-white">Event Timeline</h3>
               <TimelineView events={selectedLoan.timeline} />
             </div>
           </>

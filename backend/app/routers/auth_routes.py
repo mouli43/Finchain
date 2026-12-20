@@ -169,6 +169,16 @@ def firebase_login(payload: FirebaseLoginRequest, db: Session = Depends(get_db))
         db.commit()
         db.refresh(user)
 
+    if user.role != role:
+        # Firebase claim is the source of truth: sync role and re-sign the credential
+        user.role = role
+        user.wallet_address = _pick_wallet_for_role(role, 0)
+        vc, sig = issue_verifiable_credential(
+            did=user.did, email=user.email, full_name=user.full_name,
+            role=role, wallet_address=user.wallet_address)
+        user.credential_json, user.credential_signature = json.dumps(vc), sig
+        db.commit()
+
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is deactivated")
 
